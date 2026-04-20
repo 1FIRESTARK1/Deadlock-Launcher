@@ -1,0 +1,282 @@
+<Window x:Class="DeadlockLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DeadlockLauncher"
+        Title="Deadlock Launcher"
+        Width="1280" Height="760"
+        MinWidth="860" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanResizeWithGrip"
+        Loaded="Window_Loaded">
+
+  <Border CornerRadius="20" ClipToBounds="True" Background="{StaticResource BgBrush}">
+    <Border.Effect>
+      <DropShadowEffect Color="#FF000000" BlurRadius="60" ShadowDepth="0" Opacity="0.7"/>
+    </Border.Effect>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="230"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- SIDEBAR -->
+      <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush_}" BorderThickness="0,0,1,0" Background="#08FFFFFF">
+        <DockPanel Margin="16,20,16,20">
+          <!-- Бренд -->
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,18">
+            <Border Width="38" Height="38" CornerRadius="10" Margin="0,0,12,0">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                  <GradientStop Color="#FFFF7A1A" Offset="0"/>
+                  <GradientStop Color="#FFC94F00" Offset="1"/>
+                </LinearGradientBrush>
+              </Border.Background>
+              <Border.Effect>
+                <DropShadowEffect Color="#FFFF7A1A" BlurRadius="18" ShadowDepth="0" Opacity="0.5"/>
+              </Border.Effect>
+              <TextBlock Text="D" Foreground="White" FontWeight="Black" FontSize="17"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="DEADLOCK" Foreground="{StaticResource TextBrush}"
+                       FontWeight="ExtraBold" FontSize="13" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <Border DockPanel.Dock="Top" Height="1" Margin="0,0,0,16" Background="{StaticResource BorderBrush_}"/>
+
+          <!-- Кнопка снизу -->
+          <StackPanel DockPanel.Dock="Bottom">
+            <Button x:Name="BtnSettings" Style="{StaticResource BottomNavButton}" Click="BtnSettings_Click">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#x2699;" FontSize="15" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TxtNavSettings" Text="Настройки" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+
+          <!-- Навигация -->
+          <StackPanel DockPanel.Dock="Top">
+            <Button x:Name="BtnGame" Style="{StaticResource NavButtonActive}" Margin="0,0,0,6" Click="BtnGame_Click">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#x25B6;" FontSize="13" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TxtNavGame" Text="Игра" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="BtnNews" Style="{StaticResource NavButton}" Click="BtnNews_Click">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#x1F4F0;" FontSize="13" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TxtNavNews" Text="Новости" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- ПРАВАЯ ЧАСТЬ -->
+      <Grid Grid.Column="1">
+
+        <!-- TopBar -->
+        <Border Height="58" VerticalAlignment="Top" Panel.ZIndex="10"
+                Background="Transparent" MouseLeftButtonDown="TopBar_MouseDown">
+          <Grid Margin="24,0,16,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Ellipse Width="8" Height="8" Fill="{StaticResource GreenBrush}" VerticalAlignment="Center">
+                <Ellipse.Effect><DropShadowEffect Color="#FF4EE072" BlurRadius="10" ShadowDepth="0"/></Ellipse.Effect>
+              </Ellipse>
+              <TextBlock x:Name="StatusLabel" Text="Игра готова к запуску"
+                         Foreground="{StaticResource TextMutedBrush}" FontSize="13"
+                         Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Width="26" Height="26" Margin="0,0,6,0"
+                      Style="{StaticResource SecondaryButton}" Padding="0" Click="BtnMinimize_Click">
+                <TextBlock Text="&#x2014;" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Button>
+              <Button Width="26" Height="26" Style="{StaticResource SecondaryButton}" Padding="0" Click="BtnClose_Click">
+                <TextBlock Text="&#x2715;" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Height="1" VerticalAlignment="Top" Margin="0,58,0,0"
+                Background="{StaticResource BorderBrush_}" Panel.ZIndex="9"/>
+
+        <!-- VIEW: ИГРА -->
+        <Grid x:Name="ViewGame" Margin="0,59,0,0">
+          <Border><Border.Background><ImageBrush ImageSource="Assets/bg.jpg" Stretch="UniformToFill" Opacity="0.18"/></Border.Background></Border>
+          <Border><Border.Background>
+            <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+              <GradientStop Color="#FF090A0B" Offset="0"/>
+              <GradientStop Color="#CC090A0B" Offset="0.5"/>
+              <GradientStop Color="#55090A0B" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background></Border>
+
+          <StackPanel VerticalAlignment="Center" Margin="50,0,50,0">
+            <Image x:Name="LogoImage" Source="Assets/logo.png" MaxWidth="360" MaxHeight="160"
+                   Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,16" Opacity="0"/>
+            <TextBlock x:Name="LogoFallback" Text="DEADLOCK" Foreground="White"
+                       FontWeight="Black" FontSize="60" Margin="0,0,0,16" Opacity="0"
+                       HorizontalAlignment="Left" Visibility="Collapsed"/>
+            <TextBlock x:Name="TxtGameDesc"
+                       Text="Командный шутер от Valve с элементами MOBA. Сражайся 6 на 6, захватывай точки духов и разруши статую противника."
+                       Foreground="#C0C8D0" FontSize="14" LineHeight="22" MaxWidth="520"
+                       HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,0,0,28" Opacity="0"/>
+            <StackPanel x:Name="BtnPanel" Orientation="Horizontal" Opacity="0">
+              <Button Style="{StaticResource PlayButton}" Click="BtnPlay_Click" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="&#x25B6;  " FontSize="13"/>
+                  <TextBlock x:Name="TxtPlayBtn" Text="ИГРАТЬ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource SecondaryButton}" Click="BtnGoSettings_Click">
+                <TextBlock x:Name="TxtPathBtn" Text="&#x1F4C1;  Путь к игре"/>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- SPLASH -->
+          <Border x:Name="LoadingOverlay" Background="#F2090A0B" Panel.ZIndex="50">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <TextBlock Text="DEADLOCK" Foreground="White" FontWeight="Black"
+                         FontSize="36" HorizontalAlignment="Center" Margin="0,0,0,36"/>
+              <TextBlock x:Name="LoadingText" Text="Загрузка…"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         FontSize="13" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+              <Border Width="280" Height="3" CornerRadius="2" Background="#18FFFFFF">
+                <Border x:Name="ProgressFill" HorizontalAlignment="Left" Width="0" Height="3" CornerRadius="2">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                      <GradientStop Color="#FFFF7A1A" Offset="0"/>
+                      <GradientStop Color="#FFFFB060" Offset="1"/>
+                    </LinearGradientBrush>
+                  </Border.Background>
+                </Border>
+              </Border>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- VIEW: НОВОСТИ -->
+        <Grid x:Name="ViewNews" Visibility="Collapsed" Margin="0,59,0,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="36,28,36,28">
+            <StackPanel>
+              <TextBlock x:Name="TxtNewsTitle" Text="Новости" Foreground="{StaticResource TextBrush}"
+                         FontWeight="Black" FontSize="34" Margin="0,0,0,4"/>
+              <TextBlock x:Name="TxtNewsSub" Text="Патчноуты, анонсы и обновления"
+                         Foreground="{StaticResource TextMutedBrush}" FontSize="13" Margin="0,0,0,18"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
+                <Button x:Name="FAll"      Style="{StaticResource FilterButtonActive}" Click="FAll_Click">
+                  <TextBlock x:Name="TxtFAll" Text="Все"/></Button>
+                <Button x:Name="FPatch"    Style="{StaticResource FilterButton}" Margin="8,0,0,0" Click="FPatch_Click">
+                  <TextBlock x:Name="TxtFPatch" Text="Патчи"/></Button>
+                <Button x:Name="FLauncher" Style="{StaticResource FilterButton}" Margin="8,0,0,0" Click="FLauncher_Click">
+                  <TextBlock x:Name="TxtFLauncher" Text="Лаунчер"/></Button>
+                <Button Style="{StaticResource FilterButton}" Margin="8,0,0,0" Click="BtnRefresh_Click">
+                  <TextBlock x:Name="TxtRefresh" Text="&#x27F3;  Обновить"/></Button>
+              </StackPanel>
+              <TextBlock x:Name="NewsLoading" Visibility="Collapsed" Text="Загрузка из Steam…"
+                         Foreground="{StaticResource TextMutedBrush}" FontSize="13" Margin="0,0,0,14"/>
+              <ItemsControl x:Name="NewsList">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="{x:Type local:NewsItem}">
+                    <Border Width="320" Margin="0,0,16,16" CornerRadius="18"
+                            Background="#B8111518" BorderBrush="{StaticResource BorderBrush_}"
+                            BorderThickness="1" Padding="22" Cursor="Hand"
+                            MouseLeftButtonDown="NewsCard_Click">
+                      <StackPanel>
+                        <Border CornerRadius="999" Background="{Binding TagBg}" HorizontalAlignment="Left"
+                                Padding="10,5" Margin="0,0,0,12">
+                          <TextBlock Text="{Binding Tag}" Foreground="{Binding TagFg}" FontWeight="Bold" FontSize="10"/>
+                        </Border>
+                        <TextBlock Text="{Binding Title}" Foreground="{StaticResource TextBrush}"
+                                   FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                        <TextBlock Text="{Binding Body}" Foreground="{StaticResource TextMutedBrush}"
+                                   FontSize="12" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,12"/>
+                        <TextBlock Text="{Binding Date}" Foreground="{StaticResource TextFaintBrush}" FontSize="11"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- VIEW: НАСТРОЙКИ -->
+        <Grid x:Name="ViewSettings" Visibility="Collapsed" Margin="0,59,0,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="36,28,36,28">
+            <StackPanel MaxWidth="640" HorizontalAlignment="Left">
+              <TextBlock x:Name="TxtSettingsTitle" Text="Настройки" Foreground="{StaticResource TextBrush}"
+                         FontWeight="Black" FontSize="34" Margin="0,0,0,4"/>
+              <TextBlock x:Name="TxtSettingsSub" Text="Параметры лаунчера и запуска игры"
+                         Foreground="{StaticResource TextMutedBrush}" FontSize="13" Margin="0,0,0,28"/>
+
+              <Border CornerRadius="18" Background="#B8111518" BorderBrush="{StaticResource BorderBrush_}"
+                      BorderThickness="1" Padding="26" Margin="0,0,0,16">
+                <StackPanel>
+                  <TextBlock x:Name="TxtLaunchSec" Text="Запуск игры" Foreground="{StaticResource TextBrush}"
+                             FontWeight="Bold" FontSize="15" Margin="0,0,0,18"/>
+                  <TextBlock x:Name="TxtPathLbl" Text="Путь к deadlock.exe"
+                             Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,6"/>
+                  <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="PathBox" Grid.Column="0" Style="{StaticResource DarkTextBox}" Margin="0,0,8,0"/>
+                    <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Padding="14,9" Margin="0,0,8,0" Click="BtnBrowse_Click">
+                      <TextBlock x:Name="TxtBrowse" Text="Обзор…"/></Button>
+                    <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Padding="14,9" Click="BtnAutoFind_Click">
+                      <TextBlock x:Name="TxtAutoFind" Text="&#x1F50D; Найти"/></Button>
+                  </Grid>
+                  <TextBlock x:Name="TxtArgsLbl" Text="Аргументы запуска"
+                             Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,6"/>
+                  <TextBox x:Name="ArgsBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,22"/>
+                  <Button Style="{StaticResource PlayButton}" HorizontalAlignment="Left"
+                          Padding="26,12" Click="BtnSave_Click">
+                    <TextBlock x:Name="TxtSave" Text="Сохранить" FontSize="13"/>
+                  </Button>
+                </StackPanel>
+              </Border>
+
+              <Border CornerRadius="18" Background="#B8111518" BorderBrush="{StaticResource BorderBrush_}"
+                      BorderThickness="1" Padding="26" Margin="0,0,0,16">
+                <StackPanel>
+                  <TextBlock x:Name="TxtLangSec" Text="Язык интерфейса" Foreground="{StaticResource TextBrush}"
+                             FontWeight="Bold" FontSize="15" Margin="0,0,0,18"/>
+                  <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource SecondaryButton}" Padding="18,9" Margin="0,0,10,0" Click="BtnLangRu_Click">
+                      <TextBlock Text="RU  Русский"/></Button>
+                    <Button Style="{StaticResource SecondaryButton}" Padding="18,9" Click="BtnLangEn_Click">
+                      <TextBlock Text="EN  English"/></Button>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <Border CornerRadius="18" Background="#B8111518" BorderBrush="{StaticResource BorderBrush_}"
+                      BorderThickness="1" Padding="26">
+                <StackPanel>
+                  <TextBlock x:Name="TxtAboutSec" Text="О программе" Foreground="{StaticResource TextBrush}"
+                             FontWeight="Bold" FontSize="15" Margin="0,0,0,16"/>
+                  <local:InfoRow Label="Версия"  Value="0.3"/>
+                  <local:InfoRow Label="Игра"    Value="Deadlock (Valve)"/>
+                  <local:InfoRow Label="Движок"  Value=".NET 8 / WPF"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+
+      </Grid>
+    </Grid>
+  </Border>
+</Window>
